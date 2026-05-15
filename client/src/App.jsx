@@ -14,6 +14,7 @@ import {
   Users
 } from "lucide-react";
 import { apiRequest } from "./api.js";
+import { storage } from "./storage.js";
 
 const statusLabels = {
   todo: "Todo",
@@ -78,7 +79,7 @@ function getErrorMessage(error) {
 }
 
 export default function App() {
-  const [token, setToken] = useState(() => localStorage.getItem("ttm_token"));
+  const [token, setToken] = useState(() => storage.get("ttm_token"));
   const [user, setUser] = useState(null);
   const [authMode, setAuthMode] = useState("login");
   const [authForm, setAuthForm] = useState(emptyAuthForm);
@@ -162,14 +163,14 @@ export default function App() {
   }, [token]);
 
   const setSession = (data) => {
-    localStorage.setItem("ttm_token", data.token);
+    storage.set("ttm_token", data.token);
     setToken(data.token);
     setUser(data.user);
     setAuthForm(emptyAuthForm);
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("ttm_token");
+    storage.remove("ttm_token");
     setToken(null);
     setUser(null);
     setDashboard(null);

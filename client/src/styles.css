@@ -16,6 +16,24 @@ body {
   min-height: 100vh;
 }
 
+.boot-fallback {
+  align-items: center;
+  background: #f3f5f2;
+  color: #16211d;
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.boot-fallback section {
+  background: #ffffff;
+  border: 1px solid #d9e1dc;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(30, 46, 40, 0.07);
+  max-width: 420px;
+  padding: 24px;
+}
+
 button,
 input,
 select,
