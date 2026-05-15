@@ -34,6 +34,23 @@ const allowedOrigins = [
   "http://127.0.0.1:5173"
 ].filter(Boolean);
 
+const isAllowedOrigin = (origin) => {
+  if (!origin) {
+    return true;
+  }
+
+  if (allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
+    return true;
+  }
+
+  try {
+    const hostname = new URL(origin).hostname;
+    return hostname.endsWith(".up.railway.app") || hostname.endsWith(".railway.app");
+  } catch {
+    return false;
+  }
+};
+
 app.use(
   helmet({
     contentSecurityPolicy: false
@@ -42,7 +59,7 @@ app.use(
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
+      if (isAllowedOrigin(origin)) {
         callback(null, true);
         return;
       }
