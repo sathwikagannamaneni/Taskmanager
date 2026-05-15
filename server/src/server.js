@@ -27,6 +27,7 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 const port = process.env.PORT || 5000;
+const host = process.env.HOST || "0.0.0.0";
 const allowedOrigins = [
   process.env.CLIENT_URL,
   "http://localhost:5173",
@@ -92,8 +93,8 @@ app.use(errorHandler);
 
 const start = async () => {
   await connectDB();
-  app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
+  app.listen(port, host, () => {
+    console.log(`Server running on ${host}:${port}`);
   });
 };
 
